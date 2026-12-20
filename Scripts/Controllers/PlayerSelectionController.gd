@@ -1,6 +1,6 @@
 extends Node
 @onready var roundController = get_node("../RoundController")
-@export var pressSpaceToStartText: Label 
+@export var pressSpaceToStartText: Control 
 var startTextShow: bool
 @export var menuAudioPlayer : AudioStreamPlayer2D
 

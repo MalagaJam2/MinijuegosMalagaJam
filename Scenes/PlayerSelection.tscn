@@ -1,30 +1,34 @@
 [gd_scene format=3 uid="uid://dm5h73bs117jr"]
 
-[ext_resource type="Texture2D" uid="uid://cpdei0c4gficn" path="res://Sprites/GenericButton.png" id="1_hqt01"]
 [ext_resource type="Script" uid="uid://dqd747do6jri1" path="res://Scripts/PlayerButton.gd" id="2_2ny7y"]
-[ext_resource type="PackedScene" uid="uid://bapv3k3jsieas" path="res://Minigames/PescaEnredadaMinigame/MinijuegoPescaEnredada.tscn" id="3_eub5x"]
 [ext_resource type="Script" uid="uid://cogkluld14x1i" path="res://Scripts/Controllers/RoundController.gd" id="4_2ny7y"]
 [ext_resource type="PackedScene" uid="uid://4yr7cuk4xhgp" path="res://Minigames/PenguinsOnIceMinigame/PenguinsOnIceMinigame.tscn" id="4_kbu5p"]
 [ext_resource type="Script" uid="uid://c8xhspffwdh2y" path="res://Scripts/Controllers/PlayerSelectionController.gd" id="4_mpou1"]
 [ext_resource type="Script" uid="uid://vehy28ho4b6n" path="res://Scripts/PlayerSelectionContent.gd" id="4_y4jts"]
-[ext_resource type="PackedScene" uid="uid://clywki5ht6wm3" path="res://Minigames/RootedWar/RootedWar.tscn" id="5_no2v1"]
-[ext_resource type="PackedScene" uid="uid://cjrtfysm3veyl" path="res://Minigames/ServingFoodMinigame/ServingFoodMinigame.tscn" id="6_2tc5o"]
-[ext_resource type="PackedScene" uid="uid://bq1kr5ib3ukcl" path="res://Minigames/ThePlaylistMinigame/ThePlaylistMinigame.tscn" id="7_4xks6"]
 [ext_resource type="Script" uid="uid://bcnuavmcwbljo" path="res://Scripts/TransitionEffect.gd" id="7_eub5x"]
 [ext_resource type="Material" uid="uid://bo1xiuvw38hdc" path="res://Materials/UVMovementMaterial.tres" id="7_mpou1"]
 [ext_resource type="Texture2D" uid="uid://17dpn5lmdt4y" path="res://Sprites/fondoPlaceholder.png" id="8_eub5x"]
 [ext_resource type="AudioStream" uid="uid://dbr2dth5nrpnm" path="res://Sounds/MainMenuMinijuegos.mp3" id="10_f5b1t"]
+[ext_resource type="Texture2D" uid="uid://baqa1ybpo8uoq" path="res://Sprites/UI/T_Asset_Button.png" id="10_uovfb"]
+[ext_resource type="Texture2D" uid="uid://bvbr42qnvuuo8" path="res://Sprites/UI/ColoreableButton.png" id="11_pb8al"]
+[ext_resource type="Texture2D" uid="uid://bh23ydk1umvjh" path="res://Sprites/UI/BotonPulsado.png" id="12_pb8al"]
+[ext_resource type="FontFile" uid="uid://c6qq7qxdw7o23" path="res://Fonts/Gabarito-Medium.ttf" id="13_l28pa"]
+[ext_resource type="Texture2D" uid="uid://dhb4gwoy7bdpr" path="res://Sprites/UI/T_Background_MainMenu.png" id="15_2tc5o"]
+[ext_resource type="Texture2D" uid="uid://66ktr71b1ofx" path="res://Sprites/UI/YellowBanner.png" id="16_4xks6"]
+[ext_resource type="FontFile" uid="uid://oulpfa1t4w5b" path="res://Fonts/Gabarito-Bold.ttf" id="18_l28pa"]
+[ext_resource type="Texture2D" uid="uid://b7c3dysu805bf" path="res://Sprites/UI/Boton.png" id="19_qxkwy"]
+[ext_resource type="Texture2D" uid="uid://b2yfo023spml0" path="res://Sprites/UI/Espacio.png" id="20_2io5b"]
 
 [node name="PlayerSelection" type="Node2D" unique_id=1452936896]
 
 [node name="PlayerSelectionController" type="Node" parent="." unique_id=730089682 node_paths=PackedStringArray("pressSpaceToStartText", "menuAudioPlayer")]
 script = ExtResource("4_mpou1")
-pressSpaceToStartText = NodePath("../PlayerSelectionContent/PressSpaceToStart")
+pressSpaceToStartText = NodePath("../UI/Press space")
 menuAudioPlayer = NodePath("../AudioStreamPlayer2D")
 
 [node name="RoundController" type="Node" parent="." unique_id=1558029353]
 script = ExtResource("4_2ny7y")
-availableMinigames = Array[PackedScene]([ExtResource("3_eub5x"), ExtResource("4_kbu5p"), ExtResource("5_no2v1"), ExtResource("6_2tc5o"), ExtResource("7_4xks6")])
+availableMinigames = Array[PackedScene]([ExtResource("4_kbu5p")])
 winsNeededToFinish = 3
 
 [node name="MinigameContainer" type="Node" parent="." unique_id=741273415]
@@ -32,90 +36,167 @@ winsNeededToFinish = 3
 [node name="PlayerSelectionContent" type="Node2D" parent="." unique_id=1639066307]
 script = ExtResource("4_y4jts")
 
-[node name="PressToJoin" type="Label" parent="PlayerSelectionContent" unique_id=1416738455]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 573.0
-offset_top = 214.0
-offset_right = 1350.0
-offset_bottom = 363.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 60
-text = "Pulsa un botón para unirte"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="PressSpaceToStart" type="Label" parent="PlayerSelectionContent" unique_id=1291979323]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 573.0
-offset_top = 800.0
-offset_right = 1350.0
-offset_bottom = 949.00006
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 60
-text = "Pulsa espacio para empezar"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Player 1" type="Node2D" parent="PlayerSelectionContent" unique_id=1454617281 node_paths=PackedStringArray("buttonSprite")]
+[node name="Player 1" type="Node2D" parent="PlayerSelectionContent" unique_id=1454617281 node_paths=PackedStringArray("buttonSprite", "pressedButton", "releasedButton")]
 position = Vector2(375, 641)
 script = ExtResource("2_2ny7y")
 buttonColor = Color(0.3372549, 0.7058824, 0.9137255, 1)
-buttonSprite = NodePath("Sprite")
+buttonSprite = NodePath("ReleasedButton/BotonColor")
+pressedButton = NodePath("PressedButton")
+releasedButton = NodePath("ReleasedButton")
 
-[node name="Sprite" type="Sprite2D" parent="PlayerSelectionContent/Player 1" unique_id=1055041605]
-modulate = Color(0.5071507, 0.4880826, 0.44954228, 1)
-scale = Vector2(0.35, 0.35)
-texture = ExtResource("1_hqt01")
+[node name="ReleasedButton" type="Node2D" parent="PlayerSelectionContent/Player 1" unique_id=1799921891]
 
-[node name="Player 2" type="Node2D" parent="PlayerSelectionContent" unique_id=1459564953 node_paths=PackedStringArray("buttonSprite")]
+[node name="BotonSinPresionar" type="Sprite2D" parent="PlayerSelectionContent/Player 1/ReleasedButton" unique_id=1055041605]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("10_uovfb")
+
+[node name="BotonColor" type="Sprite2D" parent="PlayerSelectionContent/Player 1/ReleasedButton" unique_id=82855041]
+modulate = Color(0.59561473, 0.6593962, 0.7052283, 1)
+position = Vector2(0, -34)
+scale = Vector2(1.55, 1.55)
+texture = ExtResource("11_pb8al")
+
+[node name="PressedButton" type="Node2D" parent="PlayerSelectionContent/Player 1" unique_id=388006954]
+visible = false
+position = Vector2(0, 10)
+
+[node name="BotonSinPresionar" type="Sprite2D" parent="PlayerSelectionContent/Player 1/PressedButton" unique_id=1078083517]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("12_pb8al")
+
+[node name="BotonColor" type="Sprite2D" parent="PlayerSelectionContent/Player 1/PressedButton" unique_id=114397440]
+modulate = Color(0.3372549, 0.7058824, 0.9137255, 1)
+position = Vector2(0, -20)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("11_pb8al")
+
+[node name="Control" type="Control" parent="PlayerSelectionContent/Player 1" unique_id=104021416]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="LineEdit" type="LineEdit" parent="PlayerSelectionContent/Player 1/Control" unique_id=1204583514]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 0
+offset_left = -124.0
+offset_top = 77.0
+offset_right = 126.0
+offset_bottom = 111.0
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("13_l28pa")
+theme_override_font_sizes/font_size = 21
+text = "Player 1"
+alignment = 1
+max_length = 10
+select_all_on_focus = true
+virtual_keyboard_enabled = false
+
+[node name="Player 2" type="Node2D" parent="PlayerSelectionContent" unique_id=1459564953 node_paths=PackedStringArray("buttonSprite", "pressedButton", "releasedButton")]
 position = Vector2(769, 641)
 script = ExtResource("2_2ny7y")
 buttonColor = Color(0, 0.61960787, 0.4509804, 1)
-buttonSprite = NodePath("Sprite")
+buttonSprite = NodePath("ReleasedButton/BotonColor")
+pressedButton = NodePath("PressedButton")
+releasedButton = NodePath("ReleasedButton")
 playerId = 1
 
-[node name="Sprite" type="Sprite2D" parent="PlayerSelectionContent/Player 2" unique_id=608958459]
-modulate = Color(0.5071507, 0.4880826, 0.44954228, 1)
-scale = Vector2(0.35, 0.35)
-texture = ExtResource("1_hqt01")
-metadata/Color = Color(1, 1, 1, 1)
+[node name="ReleasedButton" type="Node2D" parent="PlayerSelectionContent/Player 2" unique_id=1285942217]
 
-[node name="Player 3" type="Node2D" parent="PlayerSelectionContent" unique_id=1279253964 node_paths=PackedStringArray("buttonSprite")]
+[node name="BotonSinPresionar" type="Sprite2D" parent="PlayerSelectionContent/Player 2/ReleasedButton" unique_id=1086926889]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("10_uovfb")
+
+[node name="BotonColor" type="Sprite2D" parent="PlayerSelectionContent/Player 2/ReleasedButton" unique_id=1779262173]
+modulate = Color(0.54865694, 0.6494511, 0.6140824, 1)
+position = Vector2(0, -34)
+scale = Vector2(1.55, 1.55)
+texture = ExtResource("11_pb8al")
+
+[node name="PressedButton" type="Node2D" parent="PlayerSelectionContent/Player 2" unique_id=734001251]
+visible = false
+position = Vector2(0, 10)
+
+[node name="BotonSinPresionar" type="Sprite2D" parent="PlayerSelectionContent/Player 2/PressedButton" unique_id=800789167]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("12_pb8al")
+
+[node name="BotonColor" type="Sprite2D" parent="PlayerSelectionContent/Player 2/PressedButton" unique_id=1825291803]
+modulate = Color(0, 0.61960787, 0.4509804, 1)
+position = Vector2(0.04998779, -19.875)
+scale = Vector2(1.55, 1.55)
+texture = ExtResource("11_pb8al")
+
+[node name="Player 3" type="Node2D" parent="PlayerSelectionContent" unique_id=1279253964 node_paths=PackedStringArray("buttonSprite", "pressedButton", "releasedButton")]
 position = Vector2(1152, 641)
 script = ExtResource("2_2ny7y")
 buttonColor = Color(0.9411765, 0.89411765, 0.25882354, 1)
-buttonSprite = NodePath("Sprite")
+buttonSprite = NodePath("ReleasedButton/BotonColor")
+pressedButton = NodePath("PressedButton")
+releasedButton = NodePath("ReleasedButton")
 playerId = 2
 
-[node name="Sprite" type="Sprite2D" parent="PlayerSelectionContent/Player 3" unique_id=1110995948]
-modulate = Color(0.5071507, 0.4880826, 0.44954228, 1)
-scale = Vector2(0.35, 0.35)
-texture = ExtResource("1_hqt01")
-metadata/Color = Color(1, 1, 1, 1)
+[node name="ReleasedButton" type="Node2D" parent="PlayerSelectionContent/Player 3" unique_id=690753364]
 
-[node name="Player 4" type="Node2D" parent="PlayerSelectionContent" unique_id=1368542756 node_paths=PackedStringArray("buttonSprite")]
+[node name="BotonSinPresionar" type="Sprite2D" parent="PlayerSelectionContent/Player 3/ReleasedButton" unique_id=1784152288]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("10_uovfb")
+
+[node name="BotonColor" type="Sprite2D" parent="PlayerSelectionContent/Player 3/ReleasedButton" unique_id=362429811]
+modulate = Color(0.67019385, 0.6750862, 0.52512276, 1)
+position = Vector2(0, -34)
+scale = Vector2(1.55, 1.55)
+texture = ExtResource("11_pb8al")
+
+[node name="PressedButton" type="Node2D" parent="PlayerSelectionContent/Player 3" unique_id=1852173778]
+visible = false
+position = Vector2(0, 10)
+
+[node name="BotonSinPresionar" type="Sprite2D" parent="PlayerSelectionContent/Player 3/PressedButton" unique_id=372891773]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("12_pb8al")
+
+[node name="BotonColor" type="Sprite2D" parent="PlayerSelectionContent/Player 3/PressedButton" unique_id=1562786424]
+modulate = Color(0.9411765, 0.89411765, 0.25882354, 1)
+position = Vector2(0.04998779, -19.875)
+scale = Vector2(1.55, 1.55)
+texture = ExtResource("11_pb8al")
+
+[node name="Player 4" type="Node2D" parent="PlayerSelectionContent" unique_id=1368542756 node_paths=PackedStringArray("buttonSprite", "pressedButton", "releasedButton")]
 position = Vector2(1518, 641)
 script = ExtResource("2_2ny7y")
 buttonColor = Color(0.8, 0.4745098, 0.654902, 1)
-buttonSprite = NodePath("Sprite")
+buttonSprite = NodePath("ReleasedButton/BotonColor")
+pressedButton = NodePath("PressedButton")
+releasedButton = NodePath("ReleasedButton")
 playerId = 3
 
-[node name="Sprite" type="Sprite2D" parent="PlayerSelectionContent/Player 4" unique_id=158976496]
-modulate = Color(0.5071507, 0.4880826, 0.44954228, 1)
-scale = Vector2(0.35, 0.35)
-texture = ExtResource("1_hqt01")
-metadata/Color = Color(1, 1, 1, 1)
+[node name="ReleasedButton" type="Node2D" parent="PlayerSelectionContent/Player 4" unique_id=1334290294]
+
+[node name="BotonSinPresionar" type="Sprite2D" parent="PlayerSelectionContent/Player 4/ReleasedButton" unique_id=1481446742]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("10_uovfb")
+
+[node name="BotonColor" type="Sprite2D" parent="PlayerSelectionContent/Player 4/ReleasedButton" unique_id=234635549]
+modulate = Color(0.67136514, 0.5907132, 0.65953237, 1)
+position = Vector2(0, -34)
+scale = Vector2(1.55, 1.55)
+texture = ExtResource("11_pb8al")
+
+[node name="PressedButton" type="Node2D" parent="PlayerSelectionContent/Player 4" unique_id=1676243835]
+visible = false
+position = Vector2(0, 10)
+
+[node name="BotonSinPresionar" type="Sprite2D" parent="PlayerSelectionContent/Player 4/PressedButton" unique_id=764623200]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("12_pb8al")
+
+[node name="BotonColor" type="Sprite2D" parent="PlayerSelectionContent/Player 4/PressedButton" unique_id=1148574802]
+modulate = Color(0.8, 0.4745098, 0.654902, 1)
+position = Vector2(0.04998779, -19.875)
+scale = Vector2(1.55, 1.55)
+texture = ExtResource("11_pb8al")
 
 [node name="TransitionEffect" type="Node" parent="." unique_id=448003498 node_paths=PackedStringArray("transitionTextureRect")]
 script = ExtResource("7_eub5x")
@@ -136,3 +217,100 @@ expand_mode = 1
 stream = ExtResource("10_f5b1t")
 autoplay = true
 parameters/looping = true
+
+[node name="UI" type="Control" parent="." unique_id=1047459302]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Background" type="TextureRect" parent="UI" unique_id=2087650584]
+z_index = -10
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("15_2tc5o")
+
+[node name="TopBanner" type="TextureRect" parent="UI" unique_id=2037947980]
+z_index = -3
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("16_4xks6")
+
+[node name="Selection Text" type="Label" parent="UI" unique_id=1204097012]
+layout_mode = 0
+offset_left = 34.96
+offset_top = 120.795
+offset_right = 1105.96
+offset_bottom = 240.79498
+rotation = -0.10471976
+theme_override_colors/font_color = Color(0.9843137, 0.38039216, 0.54509807, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_constants/outline_size = 50
+theme_override_fonts/font = ExtResource("18_l28pa")
+theme_override_font_sizes/font_size = 85
+text = "SELECCIÓN DE JUGADORES"
+
+[node name="Pulsa para unirte" type="Label" parent="UI" unique_id=811292634]
+layout_mode = 0
+offset_left = 36.000004
+offset_top = 227.00002
+offset_right = 1107.0
+offset_bottom = 346.9997
+rotation = -0.10471976
+theme_override_colors/font_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("18_l28pa")
+theme_override_font_sizes/font_size = 50
+text = "Pulsa el                 para unirte"
+horizontal_alignment = 1
+
+[node name="Boton" type="TextureRect" parent="UI" unique_id=889388095]
+layout_mode = 0
+offset_left = 441.0
+offset_top = 178.0
+offset_right = 640.0
+offset_bottom = 257.0
+rotation = -0.10471976
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("19_qxkwy")
+
+[node name="Press space" type="Control" parent="UI" unique_id=1328273977]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Espacio" type="TextureRect" parent="UI/Press space" unique_id=1726025983]
+layout_mode = 0
+offset_left = 680.0
+offset_top = 913.0
+offset_right = 929.0
+offset_bottom = 997.0
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("20_2io5b")
+
+[node name="Pulsa espacio" type="Label" parent="UI/Press space" unique_id=299998691]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 418.0
+offset_top = 894.0
+offset_right = 1489.0
+offset_bottom = 1013.99976
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(517.5, 46.999878)
+theme_override_colors/font_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("18_l28pa")
+theme_override_font_sizes/font_size = 70
+text = "Pulsa                       para comenzar"
+horizontal_alignment = 1

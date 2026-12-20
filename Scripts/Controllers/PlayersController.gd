@@ -1,5 +1,6 @@
 extends Node
 
+#Esta señal es para reiniciar los botones 
 signal PlayerSelectionChangeState(state: bool)
 var activePlayers: Array[bool] = [false, false, false, false]
 var playersNickName: Dictionary[int,String]
