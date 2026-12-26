@@ -5,7 +5,7 @@ class_name PlayerButton
 @export var buttonSprite : Sprite2D
 @export var pressedButton : Node2D
 @export var releasedButton : Node2D
-@export var playerName: Label
+@export var playerNameInput: Control
 @export_range(0,3) var playerId: int = 0
 var playerSelected: bool = false
 
@@ -45,6 +45,7 @@ func PlayerButtonPressed() -> void:
 		PlayersController.PlayerSelect(playerId)
 		playerSelected = true
 		buttonSprite.modulate = buttonColor
+		playerNameInput.show()
 		print("Jugador ",playerId, " ha pulsado el botón en el inicio")
 	else:
 		print("Jugador ",playerId, " ha pulsado el botón en el inicio")

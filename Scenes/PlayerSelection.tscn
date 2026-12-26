@@ -2,33 +2,44 @@
 
 [ext_resource type="Script" uid="uid://dqd747do6jri1" path="res://Scripts/PlayerButton.gd" id="2_2ny7y"]
 [ext_resource type="Script" uid="uid://cogkluld14x1i" path="res://Scripts/Controllers/RoundController.gd" id="4_2ny7y"]
+[ext_resource type="PackedScene" uid="uid://bbbceujsa5eqo" path="res://Minigames/Balloons/Balloons.tscn" id="4_8nwox"]
 [ext_resource type="PackedScene" uid="uid://4yr7cuk4xhgp" path="res://Minigames/PenguinsOnIceMinigame/PenguinsOnIceMinigame.tscn" id="4_kbu5p"]
 [ext_resource type="Script" uid="uid://c8xhspffwdh2y" path="res://Scripts/Controllers/PlayerSelectionController.gd" id="4_mpou1"]
 [ext_resource type="Script" uid="uid://vehy28ho4b6n" path="res://Scripts/PlayerSelectionContent.gd" id="4_y4jts"]
+[ext_resource type="PackedScene" uid="uid://dml60edra07gb" path="res://Minigames/BeerritasMinigame/BeerritasMinigame.tscn" id="5_ypt3m"]
+[ext_resource type="PackedScene" uid="uid://clgojulehmht0" path="res://Minigames/FotomatonMinigame/FotomatonMinigame.tscn" id="6_w02rc"]
 [ext_resource type="Script" uid="uid://bcnuavmcwbljo" path="res://Scripts/TransitionEffect.gd" id="7_eub5x"]
 [ext_resource type="Material" uid="uid://bo1xiuvw38hdc" path="res://Materials/UVMovementMaterial.tres" id="7_mpou1"]
-[ext_resource type="Texture2D" uid="uid://17dpn5lmdt4y" path="res://Sprites/fondoPlaceholder.png" id="8_eub5x"]
+[ext_resource type="PackedScene" uid="uid://bdm7deg7bhn3y" path="res://Minigames/MiaufandaMinigame/MiaufandaMinigame.tscn" id="7_p5c41"]
+[ext_resource type="PackedScene" uid="uid://bapv3k3jsieas" path="res://Minigames/PescaEnredadaMinigame/MinijuegoPescaEnredada.tscn" id="8_k3lry"]
+[ext_resource type="PackedScene" uid="uid://bjjpj8yje187a" path="res://Minigames/Pezdetes/PezdetesMinigame.tscn" id="9_djm3e"]
+[ext_resource type="PackedScene" uid="uid://clywki5ht6wm3" path="res://Minigames/RootedWar/RootedWar.tscn" id="10_0lrwe"]
 [ext_resource type="AudioStream" uid="uid://dbr2dth5nrpnm" path="res://Sounds/MainMenuMinijuegos.mp3" id="10_f5b1t"]
 [ext_resource type="Texture2D" uid="uid://baqa1ybpo8uoq" path="res://Sprites/UI/T_Asset_Button.png" id="10_uovfb"]
+[ext_resource type="PackedScene" uid="uid://cjrtfysm3veyl" path="res://Minigames/ServingFoodMinigame/ServingFoodMinigame.tscn" id="11_4ktcw"]
 [ext_resource type="Texture2D" uid="uid://bvbr42qnvuuo8" path="res://Sprites/UI/ColoreableButton.png" id="11_pb8al"]
+[ext_resource type="PackedScene" uid="uid://bq1kr5ib3ukcl" path="res://Minigames/ThePlaylistMinigame/ThePlaylistMinigame.tscn" id="12_nsbwt"]
 [ext_resource type="Texture2D" uid="uid://bh23ydk1umvjh" path="res://Sprites/UI/BotonPulsado.png" id="12_pb8al"]
 [ext_resource type="FontFile" uid="uid://c6qq7qxdw7o23" path="res://Fonts/Gabarito-Medium.ttf" id="13_l28pa"]
 [ext_resource type="Texture2D" uid="uid://dhb4gwoy7bdpr" path="res://Sprites/UI/T_Background_MainMenu.png" id="15_2tc5o"]
 [ext_resource type="Texture2D" uid="uid://66ktr71b1ofx" path="res://Sprites/UI/YellowBanner.png" id="16_4xks6"]
 [ext_resource type="FontFile" uid="uid://oulpfa1t4w5b" path="res://Fonts/Gabarito-Bold.ttf" id="18_l28pa"]
 [ext_resource type="Texture2D" uid="uid://b7c3dysu805bf" path="res://Sprites/UI/Boton.png" id="19_qxkwy"]
+[ext_resource type="Script" uid="uid://d10ravlwjc264" path="res://Scripts/UI/PlayerNameInput.gd" id="19_ypt3m"]
 [ext_resource type="Texture2D" uid="uid://b2yfo023spml0" path="res://Sprites/UI/Espacio.png" id="20_2io5b"]
+[ext_resource type="Texture2D" uid="uid://bngii4tpou8sy" path="res://Sprites/UI/StarPattern.png" id="20_ypt3m"]
 
 [node name="PlayerSelection" type="Node2D" unique_id=1452936896]
 
-[node name="PlayerSelectionController" type="Node" parent="." unique_id=730089682 node_paths=PackedStringArray("pressSpaceToStartText", "menuAudioPlayer")]
+[node name="PlayerSelectionController" type="Node" parent="." unique_id=730089682 node_paths=PackedStringArray("pressSpaceToStartText", "ui", "menuAudioPlayer")]
 script = ExtResource("4_mpou1")
 pressSpaceToStartText = NodePath("../UI/Press space")
+ui = NodePath("../UI")
 menuAudioPlayer = NodePath("../AudioStreamPlayer2D")
 
 [node name="RoundController" type="Node" parent="." unique_id=1558029353]
 script = ExtResource("4_2ny7y")
-availableMinigames = Array[PackedScene]([ExtResource("4_kbu5p")])
+availableMinigames = Array[PackedScene]([ExtResource("4_kbu5p"), ExtResource("4_8nwox"), ExtResource("5_ypt3m"), ExtResource("6_w02rc"), ExtResource("7_p5c41"), ExtResource("8_k3lry"), ExtResource("9_djm3e"), ExtResource("10_0lrwe"), ExtResource("11_4ktcw"), ExtResource("12_nsbwt")])
 winsNeededToFinish = 3
 
 [node name="MinigameContainer" type="Node" parent="." unique_id=741273415]
@@ -36,13 +47,14 @@ winsNeededToFinish = 3
 [node name="PlayerSelectionContent" type="Node2D" parent="." unique_id=1639066307]
 script = ExtResource("4_y4jts")
 
-[node name="Player 1" type="Node2D" parent="PlayerSelectionContent" unique_id=1454617281 node_paths=PackedStringArray("buttonSprite", "pressedButton", "releasedButton")]
+[node name="Player 1" type="Node2D" parent="PlayerSelectionContent" unique_id=1454617281 node_paths=PackedStringArray("buttonSprite", "pressedButton", "releasedButton", "playerNameInput")]
 position = Vector2(375, 641)
 script = ExtResource("2_2ny7y")
 buttonColor = Color(0.3372549, 0.7058824, 0.9137255, 1)
 buttonSprite = NodePath("ReleasedButton/BotonColor")
 pressedButton = NodePath("PressedButton")
 releasedButton = NodePath("ReleasedButton")
+playerNameInput = NodePath("../../UI/Player Screen Input/Player 1 Name")
 
 [node name="ReleasedButton" type="Node2D" parent="PlayerSelectionContent/Player 1" unique_id=1799921891]
 
@@ -70,36 +82,14 @@ position = Vector2(0, -20)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("11_pb8al")
 
-[node name="Control" type="Control" parent="PlayerSelectionContent/Player 1" unique_id=104021416]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="LineEdit" type="LineEdit" parent="PlayerSelectionContent/Player 1/Control" unique_id=1204583514]
-custom_minimum_size = Vector2(250, 0)
-layout_mode = 0
-offset_left = -124.0
-offset_top = 77.0
-offset_right = 126.0
-offset_bottom = 111.0
-theme_override_colors/font_outline_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
-theme_override_constants/outline_size = 8
-theme_override_fonts/font = ExtResource("13_l28pa")
-theme_override_font_sizes/font_size = 21
-text = "Player 1"
-alignment = 1
-max_length = 10
-select_all_on_focus = true
-virtual_keyboard_enabled = false
-
-[node name="Player 2" type="Node2D" parent="PlayerSelectionContent" unique_id=1459564953 node_paths=PackedStringArray("buttonSprite", "pressedButton", "releasedButton")]
+[node name="Player 2" type="Node2D" parent="PlayerSelectionContent" unique_id=1459564953 node_paths=PackedStringArray("buttonSprite", "pressedButton", "releasedButton", "playerNameInput")]
 position = Vector2(769, 641)
 script = ExtResource("2_2ny7y")
 buttonColor = Color(0, 0.61960787, 0.4509804, 1)
 buttonSprite = NodePath("ReleasedButton/BotonColor")
 pressedButton = NodePath("PressedButton")
 releasedButton = NodePath("ReleasedButton")
+playerNameInput = NodePath("../../UI/Player Screen Input/Player 2 Name")
 playerId = 1
 
 [node name="ReleasedButton" type="Node2D" parent="PlayerSelectionContent/Player 2" unique_id=1285942217]
@@ -128,13 +118,14 @@ position = Vector2(0.04998779, -19.875)
 scale = Vector2(1.55, 1.55)
 texture = ExtResource("11_pb8al")
 
-[node name="Player 3" type="Node2D" parent="PlayerSelectionContent" unique_id=1279253964 node_paths=PackedStringArray("buttonSprite", "pressedButton", "releasedButton")]
+[node name="Player 3" type="Node2D" parent="PlayerSelectionContent" unique_id=1279253964 node_paths=PackedStringArray("buttonSprite", "pressedButton", "releasedButton", "playerNameInput")]
 position = Vector2(1152, 641)
 script = ExtResource("2_2ny7y")
 buttonColor = Color(0.9411765, 0.89411765, 0.25882354, 1)
 buttonSprite = NodePath("ReleasedButton/BotonColor")
 pressedButton = NodePath("PressedButton")
 releasedButton = NodePath("ReleasedButton")
+playerNameInput = NodePath("../../UI/Player Screen Input/Player 3 Name")
 playerId = 2
 
 [node name="ReleasedButton" type="Node2D" parent="PlayerSelectionContent/Player 3" unique_id=690753364]
@@ -163,13 +154,14 @@ position = Vector2(0.04998779, -19.875)
 scale = Vector2(1.55, 1.55)
 texture = ExtResource("11_pb8al")
 
-[node name="Player 4" type="Node2D" parent="PlayerSelectionContent" unique_id=1368542756 node_paths=PackedStringArray("buttonSprite", "pressedButton", "releasedButton")]
+[node name="Player 4" type="Node2D" parent="PlayerSelectionContent" unique_id=1368542756 node_paths=PackedStringArray("buttonSprite", "pressedButton", "releasedButton", "playerNameInput")]
 position = Vector2(1518, 641)
 script = ExtResource("2_2ny7y")
 buttonColor = Color(0.8, 0.4745098, 0.654902, 1)
 buttonSprite = NodePath("ReleasedButton/BotonColor")
 pressedButton = NodePath("PressedButton")
 releasedButton = NodePath("ReleasedButton")
+playerNameInput = NodePath("../../UI/Player Screen Input/Player 4 Name")
 playerId = 3
 
 [node name="ReleasedButton" type="Node2D" parent="PlayerSelectionContent/Player 4" unique_id=1334290294]
@@ -210,8 +202,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("8_eub5x")
+texture = ExtResource("20_ypt3m")
 expand_mode = 1
+stretch_mode = 1
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=452946760]
 stream = ExtResource("10_f5b1t")
@@ -314,3 +307,88 @@ theme_override_fonts/font = ExtResource("18_l28pa")
 theme_override_font_sizes/font_size = 70
 text = "Pulsa                       para comenzar"
 horizontal_alignment = 1
+
+[node name="Player Screen Input" type="Control" parent="UI" unique_id=647873844]
+anchors_preset = 0
+offset_right = 1921.0
+offset_bottom = 1079.0
+
+[node name="Player 1 Name" type="LineEdit" parent="UI/Player Screen Input" unique_id=1204583514]
+visible = false
+z_index = 16
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 0
+offset_left = 240.0
+offset_top = 761.0
+offset_right = 490.0
+offset_bottom = 811.0
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("13_l28pa")
+theme_override_font_sizes/font_size = 21
+text = "Player 1"
+alignment = 1
+max_length = 10
+select_all_on_focus = true
+virtual_keyboard_enabled = false
+script = ExtResource("19_ypt3m")
+
+[node name="Player 2 Name" type="LineEdit" parent="UI/Player Screen Input" unique_id=420022511]
+visible = false
+z_index = 16
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 0
+offset_left = 644.0
+offset_top = 761.0
+offset_right = 894.0
+offset_bottom = 811.0
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("13_l28pa")
+theme_override_font_sizes/font_size = 21
+text = "Player 2"
+alignment = 1
+max_length = 10
+select_all_on_focus = true
+virtual_keyboard_enabled = false
+script = ExtResource("19_ypt3m")
+
+[node name="Player 3 Name" type="LineEdit" parent="UI/Player Screen Input" unique_id=795745825]
+visible = false
+z_index = 16
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 761.0
+offset_right = 1283.0
+offset_bottom = 811.0
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("13_l28pa")
+theme_override_font_sizes/font_size = 21
+text = "Player 3"
+alignment = 1
+max_length = 10
+select_all_on_focus = true
+virtual_keyboard_enabled = false
+script = ExtResource("19_ypt3m")
+
+[node name="Player 4 Name" type="LineEdit" parent="UI/Player Screen Input" unique_id=754822372]
+visible = false
+z_index = 16
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 0
+offset_left = 1402.0
+offset_top = 761.0
+offset_right = 1652.0
+offset_bottom = 811.0
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("13_l28pa")
+theme_override_font_sizes/font_size = 21
+text = "Player 4"
+alignment = 1
+max_length = 10
+select_all_on_focus = true
+virtual_keyboard_enabled = false
+script = ExtResource("19_ypt3m")

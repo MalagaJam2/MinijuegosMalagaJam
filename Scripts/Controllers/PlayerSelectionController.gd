@@ -1,6 +1,7 @@
 extends Node
 @onready var roundController = get_node("../RoundController")
 @export var pressSpaceToStartText: Control 
+@export var ui: Control
 var startTextShow: bool
 @export var menuAudioPlayer : AudioStreamPlayer2D
 
@@ -28,6 +29,7 @@ func CheckStartGame() -> void:
 		await get_tree().create_timer(.4).timeout
 		menuAudioPlayer.stop()
 		
+		ui.hide()
 		MinigamesController.StartMinigames()
 		SceneManager.LoadCurrentMinigame()
 		PlayersController.SetPlayerButtonsState(false)
