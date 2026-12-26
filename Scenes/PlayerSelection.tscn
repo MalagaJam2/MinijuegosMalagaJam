@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://bq1kr5ib3ukcl" path="res://Minigames/ThePlaylistMinigame/ThePlaylistMinigame.tscn" id="12_nsbwt"]
 [ext_resource type="Texture2D" uid="uid://bh23ydk1umvjh" path="res://Sprites/UI/BotonPulsado.png" id="12_pb8al"]
 [ext_resource type="FontFile" uid="uid://c6qq7qxdw7o23" path="res://Fonts/Gabarito-Medium.ttf" id="13_l28pa"]
+[ext_resource type="PackedScene" uid="uid://c1b041teudnb4" path="res://Minigames/Lloreria/Lloreria.tscn" id="13_w02rc"]
 [ext_resource type="Texture2D" uid="uid://dhb4gwoy7bdpr" path="res://Sprites/UI/T_Background_MainMenu.png" id="15_2tc5o"]
 [ext_resource type="Texture2D" uid="uid://66ktr71b1ofx" path="res://Sprites/UI/YellowBanner.png" id="16_4xks6"]
 [ext_resource type="FontFile" uid="uid://oulpfa1t4w5b" path="res://Fonts/Gabarito-Bold.ttf" id="18_l28pa"]
@@ -39,7 +40,7 @@ menuAudioPlayer = NodePath("../AudioStreamPlayer2D")
 
 [node name="RoundController" type="Node" parent="." unique_id=1558029353]
 script = ExtResource("4_2ny7y")
-availableMinigames = Array[PackedScene]([ExtResource("4_kbu5p"), ExtResource("4_8nwox"), ExtResource("5_ypt3m"), ExtResource("6_w02rc"), ExtResource("7_p5c41"), ExtResource("8_k3lry"), ExtResource("9_djm3e"), ExtResource("10_0lrwe"), ExtResource("11_4ktcw"), ExtResource("12_nsbwt")])
+availableMinigames = Array[PackedScene]([ExtResource("4_kbu5p"), ExtResource("4_8nwox"), ExtResource("5_ypt3m"), ExtResource("6_w02rc"), ExtResource("7_p5c41"), ExtResource("8_k3lry"), ExtResource("9_djm3e"), ExtResource("10_0lrwe"), ExtResource("11_4ktcw"), ExtResource("12_nsbwt"), ExtResource("13_w02rc")])
 winsNeededToFinish = 3
 
 [node name="MinigameContainer" type="Node" parent="." unique_id=741273415]
