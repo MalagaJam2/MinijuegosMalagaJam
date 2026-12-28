@@ -1,29 +1,26 @@
 extends Node
 
-@export var scoreText : Array[Label]
-@export var playerNames : Array[Label]
-@export var playerScoreColorRects: Array[ColorRect]
+@export var rankingCapsules: Array[RankingCapsule]
+@export var rankingPositionTextures : Array[TextureRect]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	print("Escena Score start")
-	SetRankingTexts()
+	SetRankingCapsules()
 
-func SetRankingTexts() -> void:
-	ResetRankingInfo()
+func SetRankingCapsules() -> void:
 	
 	var rankings : Dictionary[int, int] = ScoreManager.GetPlayersScoresInRanking()
-
-	for positions in rankings.size():
-		var playerId = rankings.keys()[positions]
-		playerScoreColorRects[positions].show()
-		playerNames[positions].text = PlayersController.GetPlayerNickName(playerId)
-		scoreText[positions].text = str(rankings[playerId])
-
-func ResetRankingInfo() -> void:
 	for i in 4:
-		scoreText[i].text = ""
-		playerScoreColorRects[i].hide()
+		if(i<rankings.size()):
+			rankingCapsules[i].show()
+			rankingCapsules[i].SetPlayer(rankings.keys()[i])
+			rankingPositionTextures[i].show()
+			rankingPositionTextures[i].global_position = rankingCapsules[i].GetRankingTexturePosition()
+		else:
+			rankingCapsules[i].hide()
+			rankingPositionTextures[i].hide()
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

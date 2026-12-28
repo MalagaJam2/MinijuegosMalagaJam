@@ -45,6 +45,12 @@ func GetPlayersScoresInRanking() -> Dictionary[int, int]:
 
 	return rankingDictionary
 
+func GetPlayerScore(playerId:int) -> int:
+	if(playerScores.has(playerId)):
+		return playerScores[playerId]
+	else:
+		return 0
+
 func GetHigherWins() -> int:
 	var higherWins: int = 0
 	for index in playerScores.size():

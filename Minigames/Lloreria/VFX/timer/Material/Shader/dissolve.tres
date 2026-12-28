@@ -1,4 +1,4 @@
-[gd_resource type="VisualShader" load_steps=14 format=3 uid="uid://dg6xphh0lqwfe"]
+[gd_resource type="VisualShader" format=3 uid="uid://dg6xphh0lqwfe"]
 
 [sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_d5qsb"]
 parameter_name = "Noise"
@@ -41,71 +41,6 @@ default_value_enabled = true
 default_value = Color(4.33, 0, 0.283, 1)
 
 [resource]
-code = "shader_type canvas_item;
-render_mode blend_mix;
-
-uniform vec4 Color : source_color = vec4(4.330000, 0.000000, 0.283000, 1.000000);
-uniform sampler2D Noise;
-uniform float DissolveValue : hint_range(0.0, 1.0);
-
-
-
-void fragment() {
-// ColorParameter:22
-	vec4 n_out22p0 = Color;
-
-
-	vec4 n_out18p0;
-// Texture2D:18
-	n_out18p0 = texture(TEXTURE, UV);
-	float n_out18p4 = n_out18p0.a;
-
-
-	vec4 n_out11p0;
-// Texture2D:11
-	n_out11p0 = texture(Noise, UV);
-
-
-// FloatParameter:13
-	float n_out13p0 = DissolveValue;
-
-
-// FloatConstant:14
-	float n_out14p0 = 1.000000;
-
-
-// FloatConstant:15
-	float n_out15p0 = 0.000000;
-
-
-	vec3 n_out19p0;
-// If:19
-	float n_in19p2 = 0.00001;
-	vec3 n_in19p3 = vec3(0.00000, 0.00000, 0.00000);
-	if(abs(n_out11p0.x - n_out13p0) < n_in19p2)
-	{
-		n_out19p0 = n_in19p3;
-	}
-	else if(n_out11p0.x < n_out13p0)
-	{
-		n_out19p0 = vec3(n_out15p0);
-	}
-	else
-	{
-		n_out19p0 = vec3(n_out14p0);
-	}
-
-
-// Mix:20
-	vec3 n_out20p0 = mix(vec3(n_out22p0.xyz), vec3(n_out18p0.xyz), n_out19p0);
-
-
-// Output:0
-	COLOR.rgb = n_out20p0;
-
-
-}
-"
 mode = 1
 flags/light_only = false
 nodes/vertex/0/position = Vector2(960, 600)

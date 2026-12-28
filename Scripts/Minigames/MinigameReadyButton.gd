@@ -1,16 +1,21 @@
 extends Node
 class_name MinigameReadyButton
 
-@export var readyLabel : Label
-@export var buttonSprite : Sprite2D
+var playerId : int
+@export var nickName : Label
+@export var readyTexture : Control
+@export var buttonSpriteRelease : Sprite2D
+@export var buttonSpritePressed : Sprite2D
 var buttonPressed :bool
 
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	readyLabel.hide()
+func Initialize(id:int) -> void:
+	readyTexture.hide()
+	buttonSpriteRelease.show()
+	buttonSpritePressed.hide()
+	nickName.text = PlayersController.GetPlayerNickName(id)
 
 func Pressed() -> void:
-	readyLabel.show()
-	buttonSprite.scale = Vector2.ONE * 0.4
+	readyTexture.show()
+	buttonSpriteRelease.hide()
+	buttonSpritePressed.show()
 	buttonPressed = true
