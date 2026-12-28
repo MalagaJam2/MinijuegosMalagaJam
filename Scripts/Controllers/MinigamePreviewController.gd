@@ -32,6 +32,7 @@ func ActivePlayerButtons() -> void:
 	InputController.playerButtonPressed.connect(PlayerButtonPressed)
 	for playerId in PlayersController.activePlayers.size():
 		if PlayersController.activePlayers[playerId]:
+			playerReadyButtons[playerId].Initialize(playerId)
 			readyNeededToStart +=1
 		else:
 			playerReadyButtons[playerId].hide();

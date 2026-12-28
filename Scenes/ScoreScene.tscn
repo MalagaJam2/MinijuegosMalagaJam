@@ -2,157 +2,380 @@
 
 [ext_resource type="Script" uid="uid://8xhoiixexue3" path="res://Scripts/Controllers/ScoreSceneController.gd" id="1_kinnm"]
 [ext_resource type="Script" uid="uid://dy7g8f210bdpc" path="res://Scripts/GoToPlayerSelection.gd" id="3_5lcmk"]
+[ext_resource type="Texture2D" uid="uid://upbeiglq6118" path="res://Sprites/UI/BannerAzul.png" id="3_72tyu"]
+[ext_resource type="FontFile" uid="uid://b2yo0pd6itufu" path="res://Fonts/Gabarito-Black.ttf" id="4_xtd8a"]
+[ext_resource type="Texture2D" uid="uid://djf5f6a0bs5os" path="res://Sprites/UI/T_PreGame_Button.png" id="5_gkxuu"]
+[ext_resource type="Texture2D" uid="uid://c8ycduy24xhy8" path="res://Sprites/UI/Ranking Capsule.png" id="6_xcaka"]
+[ext_resource type="FontFile" uid="uid://c6qq7qxdw7o23" path="res://Fonts/Gabarito-Medium.ttf" id="7_4im8o"]
+[ext_resource type="Script" uid="uid://bx0uavv8n316g" path="res://Scripts/UI/Componets/RankingCapsule.gd" id="7_xtd8a"]
+[ext_resource type="Texture2D" uid="uid://bpp1e83sg2naf" path="res://Sprites/UI/T_Icon_Star_Points.png" id="8_h7b7s"]
+[ext_resource type="FontFile" uid="uid://oulpfa1t4w5b" path="res://Fonts/Gabarito-Bold.ttf" id="9_one80"]
+[ext_resource type="Texture2D" uid="uid://d0mkpabf131bk" path="res://Sprites/UI/1º.png" id="10_ext6p"]
+[ext_resource type="Texture2D" uid="uid://b2yfo023spml0" path="res://Sprites/UI/Espacio.png" id="11_5cwbl"]
+[ext_resource type="Texture2D" uid="uid://culh5rdcpoc5k" path="res://Sprites/UI/2º.png" id="12_4im8o"]
+[ext_resource type="Texture2D" uid="uid://cxjcb5cq3nj78" path="res://Sprites/UI/3º.png" id="13_h7b7s"]
+[ext_resource type="Texture2D" uid="uid://bo4bsvgbbpupc" path="res://Sprites/UI/4º.png" id="14_one80"]
 
-[node name="ScoreScene" type="Node2D" unique_id=2064956923 node_paths=PackedStringArray("scoreText", "playerNames", "playerScoreColorRects")]
+[node name="ScoreScene" type="Node2D" unique_id=2064956923 node_paths=PackedStringArray("rankingCapsules", "rankingPositionTextures")]
 script = ExtResource("1_kinnm")
-scoreText = [NodePath("Puntuaciones/FirstPosition/Score"), NodePath("Puntuaciones/SecondPosition/Score"), NodePath("Puntuaciones/ThirdPosition/Score"), NodePath("Puntuaciones/FourthPosition/Score")]
-playerNames = [NodePath("Puntuaciones/FirstPosition/Name"), NodePath("Puntuaciones/SecondPosition/Name"), NodePath("Puntuaciones/ThirdPosition/Name"), NodePath("Puntuaciones/FourthPosition/Name")]
-playerScoreColorRects = [NodePath("Puntuaciones/FirstPosition"), NodePath("Puntuaciones/SecondPosition"), NodePath("Puntuaciones/ThirdPosition"), NodePath("Puntuaciones/FourthPosition")]
+rankingCapsules = [NodePath("UI/Ranking/RankingCapsule"), NodePath("UI/Ranking/RankingCapsule2"), NodePath("UI/Ranking/RankingCapsule3"), NodePath("UI/Ranking/RankingCapsule4")]
+rankingPositionTextures = [NodePath("UI/Ranking/FirstPosition"), NodePath("UI/Ranking/SecondPosition"), NodePath("UI/Ranking/ThirdPosition"), NodePath("UI/Ranking/FourthPosition")]
 
 [node name="GoToPlayerSelectButton" type="Node" parent="." unique_id=1755527872]
 script = ExtResource("3_5lcmk")
 
-[node name="Puntuaciones" type="Control" parent="." unique_id=1802907712]
+[node name="UI" type="Control" parent="." unique_id=1802907712]
+z_index = 91
 layout_mode = 3
 anchors_preset = 0
-offset_left = 348.0
-offset_top = 148.0
-offset_right = 1496.0
-offset_bottom = 797.0
+offset_right = 1148.0
+offset_bottom = 649.0
 
-[node name="TopBanner" type="ColorRect" parent="Puntuaciones" unique_id=1291086068]
+[node name="ColorRect" type="ColorRect" parent="UI" unique_id=713251967]
 layout_mode = 0
-offset_left = -345.0
-offset_top = -148.0
-offset_right = 1571.0
-offset_bottom = 76.0
+offset_right = 1920.0
+offset_bottom = 1080.0
 
-[node name="Ranking" type="Label" parent="Puntuaciones/TopBanner" unique_id=480327991]
+[node name="Top" type="TextureRect" parent="UI" unique_id=993232035]
 layout_mode = 0
-offset_left = 62.0
-offset_top = 34.0
-offset_right = 516.0
-offset_bottom = 171.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 100
-text = "RANKING"
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("3_72tyu")
 
-[node name="FirstPosition" type="ColorRect" parent="Puntuaciones" unique_id=1025282306]
+[node name="RankingText" type="Label" parent="UI" unique_id=772640885]
 layout_mode = 0
-offset_left = -223.0
-offset_top = 106.0
-offset_right = 1441.0
-offset_bottom = 265.0
+offset_left = 180.0
+offset_top = 82.00001
+offset_right = 647.0
+offset_bottom = 239.0
+rotation = -0.10471976
+theme_override_colors/font_color = Color(0.92156863, 0.91764706, 0.91764706, 1)
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_constants/outline_size = 50
+theme_override_fonts/font = ExtResource("4_xtd8a")
+theme_override_font_sizes/font_size = 130
+text = "Ranking"
 
-[node name="Name" type="Label" parent="Puntuaciones/FirstPosition" unique_id=1609384692]
+[node name="Rectangle" type="TextureRect" parent="UI" unique_id=349958342]
 layout_mode = 0
-offset_left = 36.0
-offset_top = 8.0
-offset_right = 490.0
-offset_bottom = 145.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 100
-text = "Name 1"
+offset_top = 921.0
+offset_right = 1612.0
+offset_bottom = 1009.0
+texture = ExtResource("5_gkxuu")
 
-[node name="Score" type="Label" parent="Puntuaciones/FirstPosition" unique_id=1684956835]
+[node name="Ranking" type="Control" parent="UI" unique_id=1334917776]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RankingCapsule" type="TextureRect" parent="UI/Ranking" unique_id=1222405283 node_paths=PackedStringArray("playerNameText", "playerScoreText", "playerColor", "playerPositionTexture")]
 layout_mode = 0
-offset_left = 1194.0
-offset_top = 8.0
-offset_right = 1648.0
-offset_bottom = 145.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 100
-text = "0"
-horizontal_alignment = 2
+offset_left = 237.0
+offset_top = 242.0
+offset_right = 1631.0
+offset_bottom = 378.0
+texture = ExtResource("6_xcaka")
+script = ExtResource("7_xtd8a")
+playerNameText = NodePath("Name")
+playerScoreText = NodePath("Score")
+playerColor = NodePath("PlayerColor")
+playerPositionTexture = NodePath("RankingTexture")
 
-[node name="SecondPosition" type="ColorRect" parent="Puntuaciones" unique_id=1068257266]
+[node name="PlayerColor" type="ColorRect" parent="UI/Ranking/RankingCapsule" unique_id=1250194165]
 layout_mode = 0
-offset_left = -223.0
-offset_top = 280.0
-offset_right = 1441.0
-offset_bottom = 439.0
+offset_left = 269.0
+offset_top = 9.0
+offset_right = 299.0
+offset_bottom = 126.7
+color = Color(0.9208451, 0.27610806, 0.42047104, 1)
 
-[node name="Name" type="Label" parent="Puntuaciones/SecondPosition" unique_id=297708947]
+[node name="Name" type="Label" parent="UI/Ranking/RankingCapsule" unique_id=651176428]
 layout_mode = 0
-offset_left = 36.0
-offset_top = 8.0
-offset_right = 490.0
-offset_bottom = 145.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 100
-text = "Name 2"
+offset_left = 332.0
+offset_top = 11.0
+offset_right = 814.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("7_4im8o")
+theme_override_font_sizes/font_size = 90
+text = "Player name"
 
-[node name="Score" type="Label" parent="Puntuaciones/SecondPosition" unique_id=1997679017]
+[node name="Star" type="TextureRect" parent="UI/Ranking/RankingCapsule" unique_id=1674917748]
 layout_mode = 0
-offset_left = 1194.0
-offset_top = 8.0
-offset_right = 1648.0
-offset_bottom = 145.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 100
-text = "0"
-horizontal_alignment = 2
+offset_left = 1116.0
+offset_top = 16.0
+offset_right = 1202.0
+offset_bottom = 102.0
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("8_h7b7s")
 
-[node name="ThirdPosition" type="ColorRect" parent="Puntuaciones" unique_id=1608388996]
+[node name="Score" type="Label" parent="UI/Ranking/RankingCapsule" unique_id=1921701576]
 layout_mode = 0
-offset_left = -223.0
-offset_top = 459.0
-offset_right = 1441.0
-offset_bottom = 618.0
+offset_left = 1228.0
+offset_top = 13.0
+offset_right = 1378.0
+offset_bottom = 122.0
+theme_override_colors/font_color = Color(0.92156863, 0.91764706, 0.91764706, 1)
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_constants/outline_size = 30
+theme_override_fonts/font = ExtResource("9_one80")
+theme_override_font_sizes/font_size = 90
+text = "10"
 
-[node name="Name" type="Label" parent="Puntuaciones/ThirdPosition" unique_id=20929169]
+[node name="RankingTexture" type="TextureRect" parent="UI/Ranking/RankingCapsule" unique_id=1540458918]
+visible = false
 layout_mode = 0
-offset_left = 36.0
-offset_top = 8.0
-offset_right = 490.0
-offset_bottom = 145.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 100
-text = "Name 3"
+offset_left = 102.0
+offset_top = 22.0
+offset_right = 180.0
+offset_bottom = 96.0
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("10_ext6p")
 
-[node name="Score" type="Label" parent="Puntuaciones/ThirdPosition" unique_id=589402084]
+[node name="RankingCapsule2" type="TextureRect" parent="UI/Ranking" unique_id=854766334 node_paths=PackedStringArray("playerNameText", "playerScoreText", "playerColor", "playerPositionTexture")]
 layout_mode = 0
-offset_left = 1194.0
-offset_top = 8.0
-offset_right = 1648.0
-offset_bottom = 145.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 100
-text = "0"
-horizontal_alignment = 2
+offset_left = 237.0
+offset_top = 398.0
+offset_right = 1631.0
+offset_bottom = 534.0
+texture = ExtResource("6_xcaka")
+script = ExtResource("7_xtd8a")
+playerNameText = NodePath("Name")
+playerScoreText = NodePath("Score")
+playerColor = NodePath("PlayerColor")
+playerPositionTexture = NodePath("RankingTexture")
 
-[node name="FourthPosition" type="ColorRect" parent="Puntuaciones" unique_id=1568248530]
+[node name="PlayerColor" type="ColorRect" parent="UI/Ranking/RankingCapsule2" unique_id=1569554792]
 layout_mode = 0
-offset_left = -223.0
-offset_top = 640.0
-offset_right = 1441.0
-offset_bottom = 799.0
+offset_left = 269.0
+offset_top = 9.0
+offset_right = 299.0
+offset_bottom = 126.7
+color = Color(0.9208451, 0.27610806, 0.42047104, 1)
 
-[node name="Name" type="Label" parent="Puntuaciones/FourthPosition" unique_id=2030574033]
+[node name="Name" type="Label" parent="UI/Ranking/RankingCapsule2" unique_id=1112484510]
 layout_mode = 0
-offset_left = 36.0
-offset_top = 8.0
-offset_right = 490.0
-offset_bottom = 145.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 100
-text = "Name 4"
+offset_left = 332.0
+offset_top = 11.0
+offset_right = 814.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("7_4im8o")
+theme_override_font_sizes/font_size = 90
+text = "Player name"
 
-[node name="Score" type="Label" parent="Puntuaciones/FourthPosition" unique_id=602771128]
+[node name="Star" type="TextureRect" parent="UI/Ranking/RankingCapsule2" unique_id=633751506]
 layout_mode = 0
-offset_left = 1194.0
-offset_top = 8.0
-offset_right = 1648.0
-offset_bottom = 145.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 100
-text = "0"
-horizontal_alignment = 2
+offset_left = 1116.0
+offset_top = 16.0
+offset_right = 1202.0
+offset_bottom = 102.0
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("8_h7b7s")
 
-[node name="Label" type="Label" parent="." unique_id=1970101599]
-offset_left = 594.0
-offset_top = 983.0
-offset_right = 1343.0
-offset_bottom = 1033.0
-theme_override_font_sizes/font_size = 36
-text = "Pulsa Espacio para volver al menu principal"
+[node name="Score" type="Label" parent="UI/Ranking/RankingCapsule2" unique_id=938935455]
+layout_mode = 0
+offset_left = 1228.0
+offset_top = 13.0
+offset_right = 1378.0
+offset_bottom = 122.0
+theme_override_colors/font_color = Color(0.92156863, 0.91764706, 0.91764706, 1)
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_constants/outline_size = 30
+theme_override_fonts/font = ExtResource("9_one80")
+theme_override_font_sizes/font_size = 90
+text = "10"
+
+[node name="RankingTexture" type="TextureRect" parent="UI/Ranking/RankingCapsule2" unique_id=704335825]
+visible = false
+layout_mode = 0
+offset_left = 102.0
+offset_top = 22.0
+offset_right = 180.0
+offset_bottom = 96.0
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("10_ext6p")
+
+[node name="RankingCapsule3" type="TextureRect" parent="UI/Ranking" unique_id=1341908668 node_paths=PackedStringArray("playerNameText", "playerScoreText", "playerColor", "playerPositionTexture")]
+layout_mode = 0
+offset_left = 237.0
+offset_top = 555.0
+offset_right = 1631.0
+offset_bottom = 691.0
+texture = ExtResource("6_xcaka")
+script = ExtResource("7_xtd8a")
+playerNameText = NodePath("Name")
+playerScoreText = NodePath("Score")
+playerColor = NodePath("PlayerColor")
+playerPositionTexture = NodePath("RankingTexture")
+
+[node name="PlayerColor" type="ColorRect" parent="UI/Ranking/RankingCapsule3" unique_id=1468501590]
+layout_mode = 0
+offset_left = 269.0
+offset_top = 9.0
+offset_right = 299.0
+offset_bottom = 126.7
+color = Color(0.9208451, 0.27610806, 0.42047104, 1)
+
+[node name="Name" type="Label" parent="UI/Ranking/RankingCapsule3" unique_id=1957865976]
+layout_mode = 0
+offset_left = 332.0
+offset_top = 11.0
+offset_right = 814.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("7_4im8o")
+theme_override_font_sizes/font_size = 90
+text = "Player name"
+
+[node name="Star" type="TextureRect" parent="UI/Ranking/RankingCapsule3" unique_id=966232676]
+layout_mode = 0
+offset_left = 1116.0
+offset_top = 16.0
+offset_right = 1202.0
+offset_bottom = 102.0
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("8_h7b7s")
+
+[node name="Score" type="Label" parent="UI/Ranking/RankingCapsule3" unique_id=1846241643]
+layout_mode = 0
+offset_left = 1228.0
+offset_top = 13.0
+offset_right = 1378.0
+offset_bottom = 122.0
+theme_override_colors/font_color = Color(0.92156863, 0.91764706, 0.91764706, 1)
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_constants/outline_size = 30
+theme_override_fonts/font = ExtResource("9_one80")
+theme_override_font_sizes/font_size = 90
+text = "10"
+
+[node name="RankingTexture" type="TextureRect" parent="UI/Ranking/RankingCapsule3" unique_id=1970336488]
+visible = false
+layout_mode = 0
+offset_left = 102.0
+offset_top = 22.0
+offset_right = 180.0
+offset_bottom = 96.0
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("10_ext6p")
+
+[node name="RankingCapsule4" type="TextureRect" parent="UI/Ranking" unique_id=794368420 node_paths=PackedStringArray("playerNameText", "playerScoreText", "playerColor", "playerPositionTexture")]
+layout_mode = 0
+offset_left = 237.0
+offset_top = 711.0
+offset_right = 1631.0
+offset_bottom = 847.0
+texture = ExtResource("6_xcaka")
+script = ExtResource("7_xtd8a")
+playerNameText = NodePath("Name")
+playerScoreText = NodePath("Score")
+playerColor = NodePath("PlayerColor")
+playerPositionTexture = NodePath("RankingTexture")
+
+[node name="PlayerColor" type="ColorRect" parent="UI/Ranking/RankingCapsule4" unique_id=856361062]
+layout_mode = 0
+offset_left = 269.0
+offset_top = 9.0
+offset_right = 299.0
+offset_bottom = 126.7
+color = Color(0.9208451, 0.27610806, 0.42047104, 1)
+
+[node name="Name" type="Label" parent="UI/Ranking/RankingCapsule4" unique_id=1518979125]
+layout_mode = 0
+offset_left = 332.0
+offset_top = 11.0
+offset_right = 814.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("7_4im8o")
+theme_override_font_sizes/font_size = 90
+text = "Player name"
+
+[node name="Star" type="TextureRect" parent="UI/Ranking/RankingCapsule4" unique_id=1877429543]
+layout_mode = 0
+offset_left = 1116.0
+offset_top = 16.0
+offset_right = 1202.0
+offset_bottom = 102.0
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("8_h7b7s")
+
+[node name="Score" type="Label" parent="UI/Ranking/RankingCapsule4" unique_id=2075865511]
+layout_mode = 0
+offset_left = 1228.0
+offset_top = 13.0
+offset_right = 1378.0
+offset_bottom = 122.0
+theme_override_colors/font_color = Color(0.92156863, 0.91764706, 0.91764706, 1)
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_constants/outline_size = 30
+theme_override_fonts/font = ExtResource("9_one80")
+theme_override_font_sizes/font_size = 90
+text = "10"
+
+[node name="RankingTexture" type="TextureRect" parent="UI/Ranking/RankingCapsule4" unique_id=426303618]
+visible = false
+layout_mode = 0
+offset_left = 102.0
+offset_top = 22.0
+offset_right = 180.0
+offset_bottom = 96.0
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("10_ext6p")
+
+[node name="FirstPosition" type="TextureRect" parent="UI/Ranking" unique_id=1942212938]
+layout_mode = 0
+offset_left = 339.0
+offset_top = 264.0
+offset_right = 417.0
+offset_bottom = 338.0
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("10_ext6p")
+
+[node name="SecondPosition" type="TextureRect" parent="UI/Ranking" unique_id=1499576552]
+layout_mode = 0
+offset_left = 339.0
+offset_top = 264.0
+offset_right = 417.0
+offset_bottom = 338.0
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("12_4im8o")
+
+[node name="ThirdPosition" type="TextureRect" parent="UI/Ranking" unique_id=661511910]
+layout_mode = 0
+offset_left = 339.0
+offset_top = 264.0
+offset_right = 417.0
+offset_bottom = 338.0
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("13_h7b7s")
+
+[node name="FourthPosition" type="TextureRect" parent="UI/Ranking" unique_id=1804625761]
+layout_mode = 0
+offset_left = 339.0
+offset_top = 264.0
+offset_right = 417.0
+offset_bottom = 338.0
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("14_one80")
+
+[node name="Pulsa para continuar" type="Label" parent="UI" unique_id=1970101599]
+layout_mode = 0
+offset_left = 546.0
+offset_top = 935.0
+offset_right = 1549.0
+offset_bottom = 995.0
+theme_override_colors/font_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("9_one80")
+theme_override_font_sizes/font_size = 50
+text = "Pulsa                   para volver al menu principal"
+
+[node name="TextureRect" type="TextureRect" parent="UI/Pulsa para continuar" unique_id=26777630]
+layout_mode = 0
+offset_left = 141.0
+offset_top = -2.0000005
+offset_right = 390.0
+offset_bottom = 82.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("11_5cwbl")

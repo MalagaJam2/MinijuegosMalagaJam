@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cnxbmcch2jn7e"]
+
+[ext_resource type="Shader" uid="uid://b33aumf68uicr" path="res://Shaders/TextureBorder.gdshader" id="1_emw0h"]
+
+[resource]
+shader = ExtResource("1_emw0h")
+shader_parameter/rect_size = Vector2(952, 560)
+shader_parameter/corner_radius = 50.0
+shader_parameter/edge_smoothness = 0.5

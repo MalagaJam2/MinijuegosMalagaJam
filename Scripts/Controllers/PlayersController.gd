@@ -5,6 +5,8 @@ signal PlayerSelectionChangeState(state: bool)
 var activePlayers: Array[bool] = [false, false, false, false]
 var playersNickName: Dictionary[int,String]
 var activePlayerCount: int = 0
+var playerColors : Array[Color] = [Color8(86, 178, 232, 255),Color8(0, 158, 115, 255),Color8(240, 228, 66, 255),Color8(204, 121, 167, 255)]
+
 
 
 func Initialize() -> void:
@@ -42,6 +44,13 @@ func GetCurrentPlayersIds() -> Array[int]:
 			playerIds.append(playerId)
 	
 	return playerIds;
+
+func SetPlayerNickName(playerId:int, name: String) -> void:
+	if playersNickName.has(playerId):
+		playersNickName.set(playerId,name)
+
+func GetPlayerColor(playerId:int) -> Color:
+	return playerColors[playerId]
 
 func GetPlayerNickName(playerId:int) -> String:
 	if playersNickName.has(playerId):

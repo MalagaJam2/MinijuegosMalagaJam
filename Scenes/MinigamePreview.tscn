@@ -2,171 +2,394 @@
 
 [ext_resource type="Script" uid="uid://bohqav4p0t8rq" path="res://Scripts/Controllers/MinigamePreviewController.gd" id="1_1atff"]
 [ext_resource type="Script" uid="uid://c2iof7cfcdveo" path="res://Scripts/Minigames/MinigameReadyButton.gd" id="2_njhng"]
-[ext_resource type="Texture2D" uid="uid://cpdei0c4gficn" path="res://Sprites/GenericButton.png" id="3_hxbka"]
+[ext_resource type="Texture2D" uid="uid://bvbr42qnvuuo8" path="res://Sprites/UI/ColoreableButton.png" id="3_prags"]
+[ext_resource type="Texture2D" uid="uid://baqa1ybpo8uoq" path="res://Sprites/UI/T_Asset_Button.png" id="4_k251h"]
 [ext_resource type="AudioStream" uid="uid://c568rw0iv1b31" path="res://Sounds/TutorialSong.mp3" id="4_njhng"]
+[ext_resource type="Texture2D" uid="uid://bh23ydk1umvjh" path="res://Sprites/UI/BotonPulsado.png" id="5_2hnul"]
+[ext_resource type="FontFile" uid="uid://oulpfa1t4w5b" path="res://Fonts/Gabarito-Bold.ttf" id="5_jxcre"]
+[ext_resource type="Texture2D" uid="uid://66ktr71b1ofx" path="res://Sprites/UI/YellowBanner.png" id="6_cv48b"]
+[ext_resource type="Texture2D" uid="uid://dk77qtspwbs2q" path="res://Sprites/UI/Exterior Rectangle.png" id="7_jjyhf"]
+[ext_resource type="Texture2D" uid="uid://bt6n3rmjpc5up" path="res://Sprites/UI/Listo.png" id="7_lgnch"]
+[ext_resource type="Material" uid="uid://cnxbmcch2jn7e" path="res://Materials/TextureWithBorders.tres" id="8_cv48b"]
+[ext_resource type="Texture2D" uid="uid://krdyyr2m570f" path="res://Sprites/Screenshot_1.png" id="9_cv48b"]
+[ext_resource type="FontFile" uid="uid://b2yo0pd6itufu" path="res://Fonts/Gabarito-Black.ttf" id="10_v6mrg"]
+[ext_resource type="Texture2D" uid="uid://j7a7nt5ghtr1" path="res://Sprites/UI/Linea Continua.png" id="11_836jp"]
+[ext_resource type="FontFile" uid="uid://c6qq7qxdw7o23" path="res://Fonts/Gabarito-Medium.ttf" id="12_h81e1"]
+[ext_resource type="Texture2D" uid="uid://b78xhpqckj1pv" path="res://Sprites/UI/Linea Discontinua.png" id="13_prags"]
+[ext_resource type="Texture2D" uid="uid://nuq6usowouon" path="res://Sprites/UI/Rectangle 65.png" id="15_2hnul"]
+[ext_resource type="Texture2D" uid="uid://b7c3dysu805bf" path="res://Sprites/UI/Boton.png" id="16_lgnch"]
 
 [node name="Minigame Preview" type="Node2D" unique_id=26331430 node_paths=PackedStringArray("playerReadyButtons", "tutorialSprite", "titleLabel", "descriptionLabel", "developersLabel", "tutorialSongPlayer")]
 script = ExtResource("1_1atff")
 playerReadyButtons = [NodePath("Player 1 Ready"), NodePath("Player 2 Ready"), NodePath("Player 3 Ready"), NodePath("Player 4 Ready")]
-tutorialSprite = NodePath("TextureRect")
-titleLabel = NodePath("Title")
-descriptionLabel = NodePath("Descripción")
-developersLabel = NodePath("DevelopBy")
+tutorialSprite = NodePath("UI/TextureRect/ImagenTutorial")
+titleLabel = NodePath("UI/Title")
+descriptionLabel = NodePath("UI/Descripción")
+developersLabel = NodePath("UI/DevelopBy")
 tutorialSongPlayer = NodePath("Tutorial Song")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1659633289]
-z_index = 99
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 240.0
-offset_top = 22.000002
-offset_right = 1640.0
-offset_bottom = 872.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(1, 0.91999936)
-color = Color(0.90359825, 0.90359825, 0.9035982, 1)
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1553136750]
+[node name="Player 1 Ready" type="Node2D" parent="." unique_id=1393195753 node_paths=PackedStringArray("nickName", "readyTexture", "buttonSpriteRelease", "buttonSpritePressed")]
 z_index = 100
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 392.0
-offset_top = 108.0
-offset_right = 1492.0
-offset_bottom = 608.0
-grow_horizontal = 2
-grow_vertical = 2
+position = Vector2(308, 791)
+script = ExtResource("2_njhng")
+nickName = NodePath("Nick")
+readyTexture = NodePath("Listo")
+buttonSpriteRelease = NodePath("BotonSinPulsar")
+buttonSpritePressed = NodePath("BotonPulsado")
 
-[node name="Title" type="Label" parent="." unique_id=120007745]
-z_index = 100
-custom_maximum_size = Vector2(1200, -1)
-offset_left = 335.0
-offset_top = 22.0
-offset_right = 1535.0
-offset_bottom = 104.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 59
-text = "Título"
+[node name="Nick" type="Label" parent="Player 1 Ready" unique_id=1652520229]
+offset_left = -83.0
+offset_top = 82.0
+offset_right = 69.0
+offset_bottom = 147.0
+theme_override_colors/font_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("5_jxcre")
+theme_override_font_sizes/font_size = 47
+text = "Name"
 horizontal_alignment = 1
-autowrap_mode = 2
 
-[node name="Descripción" type="Label" parent="." unique_id=509833858]
-z_index = 100
-custom_maximum_size = Vector2(1200, -1)
-offset_left = 345.0
-offset_top = 632.0
-offset_right = 1545.0
-offset_bottom = 697.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 22
-text = "Descripción del minijuego bkadb asdj bkajsbdk jbaksjdb kjabskd jbaksj bkajsbd kajsbdk jabskd jabskjd bakjsdb kajsbd kajbsd "
-autowrap_mode = 2
+[node name="Listo" type="TextureRect" parent="Player 1 Ready" unique_id=642791611]
+visible = false
+offset_left = -96.0
+offset_top = -98.0
+offset_right = 109.0
+offset_bottom = -14.0
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("7_lgnch")
 
-[node name="DevelopBy" type="Label" parent="." unique_id=517771423]
-z_index = 100
-custom_maximum_size = Vector2(1200, -1)
-offset_left = 345.0
-offset_top = 720.0
-offset_right = 1545.0
-offset_bottom = 785.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 22
-text = "Developer"
-autowrap_mode = 2
+[node name="BotonSinPulsar" type="Sprite2D" parent="Player 1 Ready" unique_id=1618471713]
+position = Vector2(0.2000122, 20.200012)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("4_k251h")
 
-[node name="Player 1 Ready" type="Node2D" parent="." unique_id=1393195753 node_paths=PackedStringArray("readyLabel", "buttonSprite")]
-z_index = 100
-position = Vector2(308, 993)
-script = ExtResource("2_njhng")
-readyLabel = NodePath("Label")
-buttonSprite = NodePath("Sprite2D")
-
-[node name="Sprite2D" type="Sprite2D" parent="Player 1 Ready" unique_id=577635596]
+[node name="ColorBoton" type="Sprite2D" parent="Player 1 Ready/BotonSinPulsar" unique_id=577635596]
 modulate = Color(0.3372549, 0.7058824, 0.9137255, 1)
-scale = Vector2(0.35, 0.35)
-texture = ExtResource("3_hxbka")
+z_index = 1
+position = Vector2(0, -22.666687)
+texture = ExtResource("3_prags")
 
-[node name="Label" type="Label" parent="Player 1 Ready" unique_id=1437574204]
-offset_left = -160.0
-offset_top = -88.0
-offset_right = -8.0
-offset_bottom = -23.0
-rotation = -0.39709458
-theme_override_font_sizes/font_size = 47
-text = "Ready!"
+[node name="BotonPulsado" type="Sprite2D" parent="Player 1 Ready" unique_id=1921810519]
+visible = false
+position = Vector2(0, 28)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("5_2hnul")
 
-[node name="Player 2 Ready" type="Node2D" parent="." unique_id=1078997859 node_paths=PackedStringArray("readyLabel", "buttonSprite")]
+[node name="ColorBoton2" type="Sprite2D" parent="Player 1 Ready/BotonPulsado" unique_id=2073192361]
+modulate = Color(0.3372549, 0.7058824, 0.9137255, 1)
+z_index = 1
+position = Vector2(1.0177493e-05, -13.333354)
+texture = ExtResource("3_prags")
+
+[node name="Player 2 Ready" type="Node2D" parent="." unique_id=1078997859 node_paths=PackedStringArray("nickName", "readyTexture", "buttonSpriteRelease", "buttonSpritePressed")]
 z_index = 100
-position = Vector2(698, 993)
+position = Vector2(698, 791)
 script = ExtResource("2_njhng")
-readyLabel = NodePath("Label2")
-buttonSprite = NodePath("Sprite2D")
+nickName = NodePath("Nick")
+readyTexture = NodePath("Listo2")
+buttonSpriteRelease = NodePath("BotonSinPulsar")
+buttonSpritePressed = NodePath("BotonPulsado")
 
-[node name="Label2" type="Label" parent="Player 2 Ready" unique_id=1355598882]
-offset_left = -153.0
-offset_top = -88.0
-offset_right = -1.0
-offset_bottom = -23.0
-rotation = -0.39709458
+[node name="Nick" type="Label" parent="Player 2 Ready" unique_id=560121059]
+offset_left = -76.0
+offset_top = 82.0
+offset_right = 76.0
+offset_bottom = 147.0
+theme_override_colors/font_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("5_jxcre")
 theme_override_font_sizes/font_size = 47
-text = "Ready!"
+text = "Name"
+horizontal_alignment = 1
 
-[node name="Sprite2D" type="Sprite2D" parent="Player 2 Ready" unique_id=2062065526]
+[node name="Listo2" type="TextureRect" parent="Player 2 Ready" unique_id=414462008]
+visible = false
+offset_left = -100.0
+offset_top = -98.0
+offset_right = 105.0
+offset_bottom = -14.0
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("7_lgnch")
+
+[node name="BotonSinPulsar" type="Sprite2D" parent="Player 2 Ready" unique_id=1467802610]
+position = Vector2(0.2000122, 20.200012)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("4_k251h")
+
+[node name="ColorBoton" type="Sprite2D" parent="Player 2 Ready/BotonSinPulsar" unique_id=2062065526]
 modulate = Color(0, 0.61960787, 0.4509804, 1)
-scale = Vector2(0.35, 0.35)
-texture = ExtResource("3_hxbka")
+z_index = 1
+position = Vector2(0, -22.666687)
+texture = ExtResource("3_prags")
 
-[node name="Player 3 Ready" type="Node2D" parent="." unique_id=1128369790 node_paths=PackedStringArray("readyLabel", "buttonSprite")]
+[node name="BotonPulsado" type="Sprite2D" parent="Player 2 Ready" unique_id=529433050]
+visible = false
+position = Vector2(0, 29)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("5_2hnul")
+
+[node name="ColorBoton2" type="Sprite2D" parent="Player 2 Ready/BotonPulsado" unique_id=799745229]
+modulate = Color(0, 0.61960787, 0.4509804, 1)
+z_index = 1
+position = Vector2(0, -13.3333435)
+texture = ExtResource("3_prags")
+
+[node name="Player 3 Ready" type="Node2D" parent="." unique_id=1128369790 node_paths=PackedStringArray("nickName", "readyTexture", "buttonSpriteRelease", "buttonSpritePressed")]
 z_index = 100
-position = Vector2(1151, 993)
+position = Vector2(1151, 791)
 script = ExtResource("2_njhng")
-readyLabel = NodePath("Label3")
-buttonSprite = NodePath("Sprite2D")
+nickName = NodePath("Nick")
+readyTexture = NodePath("Listo3")
+buttonSpriteRelease = NodePath("BotonSinPulsar")
+buttonSpritePressed = NodePath("BotonPulsado")
 
-[node name="Sprite2D" type="Sprite2D" parent="Player 3 Ready" unique_id=1868843090]
+[node name="Nick" type="Label" parent="Player 3 Ready" unique_id=1301380041]
+offset_left = -73.0
+offset_top = 74.0
+offset_right = 79.0
+offset_bottom = 139.0
+theme_override_colors/font_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("5_jxcre")
+theme_override_font_sizes/font_size = 47
+text = "Name"
+horizontal_alignment = 1
+
+[node name="Listo3" type="TextureRect" parent="Player 3 Ready" unique_id=65871981]
+visible = false
+offset_left = -100.0
+offset_top = -98.0
+offset_right = 105.0
+offset_bottom = -14.0
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("7_lgnch")
+
+[node name="BotonSinPulsar" type="Sprite2D" parent="Player 3 Ready" unique_id=440793705]
+position = Vector2(0.2000122, 20.200012)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("4_k251h")
+
+[node name="ColorBoton" type="Sprite2D" parent="Player 3 Ready/BotonSinPulsar" unique_id=1868843090]
 modulate = Color(0.9411765, 0.89411765, 0.25882354, 1)
-scale = Vector2(0.35, 0.35)
-texture = ExtResource("3_hxbka")
+z_index = 1
+position = Vector2(0, -22.666687)
+texture = ExtResource("3_prags")
 
-[node name="Label3" type="Label" parent="Player 3 Ready" unique_id=1301380041]
-offset_left = -150.0
-offset_top = -96.0
-offset_right = 2.0
-offset_bottom = -31.0
-rotation = -0.39709458
-theme_override_font_sizes/font_size = 47
-text = "Ready!"
+[node name="BotonPulsado" type="Sprite2D" parent="Player 3 Ready" unique_id=1298242693]
+visible = false
+position = Vector2(6.1035156e-05, 28)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("5_2hnul")
 
-[node name="Player 4 Ready" type="Node2D" parent="." unique_id=2008671385 node_paths=PackedStringArray("readyLabel", "buttonSprite")]
+[node name="ColorBoton2" type="Sprite2D" parent="Player 3 Ready/BotonPulsado" unique_id=1673131854]
+modulate = Color(0.9411765, 0.89411765, 0.25882354, 1)
+z_index = 1
+position = Vector2(0, -13.3333435)
+texture = ExtResource("3_prags")
+
+[node name="Player 4 Ready" type="Node2D" parent="." unique_id=2008671385 node_paths=PackedStringArray("nickName", "readyTexture", "buttonSpriteRelease", "buttonSpritePressed")]
 z_index = 100
-position = Vector2(1607, 993)
+position = Vector2(1607, 791)
 script = ExtResource("2_njhng")
-readyLabel = NodePath("Label4")
-buttonSprite = NodePath("Sprite2D")
+nickName = NodePath("Nick")
+readyTexture = NodePath("Listo4")
+buttonSpriteRelease = NodePath("BotonSinPulsar")
+buttonSpritePressed = NodePath("BotonPulsado")
 
-[node name="Sprite2D" type="Sprite2D" parent="Player 4 Ready" unique_id=1962736633]
-modulate = Color(0.8, 0.4745098, 0.654902, 1)
-scale = Vector2(0.35, 0.35)
-texture = ExtResource("3_hxbka")
-
-[node name="Label4" type="Label" parent="Player 4 Ready" unique_id=1330587020]
-offset_left = -144.0
-offset_top = -96.0
-offset_right = 8.0
-offset_bottom = -31.0
-rotation = -0.39709458
+[node name="Nick" type="Label" parent="Player 4 Ready" unique_id=1330587020]
+offset_left = -67.0
+offset_top = 74.0
+offset_right = 85.0
+offset_bottom = 139.0
+theme_override_colors/font_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("5_jxcre")
 theme_override_font_sizes/font_size = 47
-text = "Ready!"
+text = "Name"
+horizontal_alignment = 1
+
+[node name="Listo4" type="TextureRect" parent="Player 4 Ready" unique_id=2061293466]
+visible = false
+offset_left = -104.00012
+offset_top = -98.0
+offset_right = 100.99988
+offset_bottom = -14.0
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("7_lgnch")
+
+[node name="BotonSinPulsar" type="Sprite2D" parent="Player 4 Ready" unique_id=268761384]
+position = Vector2(0.2000122, 20.200012)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("4_k251h")
+
+[node name="ColorBoton" type="Sprite2D" parent="Player 4 Ready/BotonSinPulsar" unique_id=1962736633]
+modulate = Color(0.8, 0.4745098, 0.654902, 1)
+z_index = 1
+position = Vector2(0, -22.666687)
+texture = ExtResource("3_prags")
+
+[node name="BotonPulsado" type="Sprite2D" parent="Player 4 Ready" unique_id=1204689223]
+visible = false
+position = Vector2(6.1035156e-05, 28)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("5_2hnul")
+
+[node name="ColorBoton2" type="Sprite2D" parent="Player 4 Ready/BotonPulsado" unique_id=1532385185]
+modulate = Color(0.8, 0.4745098, 0.654902, 1)
+z_index = 1
+position = Vector2(0, -13.3333435)
+texture = ExtResource("3_prags")
 
 [node name="Tutorial Song" type="AudioStreamPlayer2D" parent="." unique_id=1618976478]
 stream = ExtResource("4_njhng")
 bus = &"Music"
 playback_type = 1
 parameters/looping = true
+
+[node name="UI" type="Control" parent="." unique_id=338063608]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Title" type="Label" parent="UI" unique_id=120007745]
+z_index = 100
+custom_maximum_size = Vector2(1000, -1)
+layout_mode = 0
+offset_left = 79.0
+offset_top = 107.00001
+offset_right = 879.0
+offset_bottom = 204.0
+rotation = -0.10471976
+theme_override_colors/font_color = Color(0.92156863, 0.91764706, 0.91764706, 1)
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_constants/outline_size = 30
+theme_override_fonts/font = ExtResource("5_jxcre")
+theme_override_font_sizes/font_size = 80
+text = "Título del minijuego"
+autowrap_mode = 2
+
+[node name="TopBanner" type="TextureRect" parent="UI" unique_id=1729793388]
+z_index = 92
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("6_cv48b")
+
+[node name="TextureRect" type="TextureRect" parent="UI" unique_id=1867854176]
+z_index = 91
+layout_mode = 0
+offset_left = 100.0
+offset_top = 140.0
+offset_right = 1052.0
+offset_bottom = 700.0
+texture = ExtResource("7_jjyhf")
+
+[node name="ImagenTutorial" type="TextureRect" parent="UI/TextureRect" unique_id=1639121027]
+material = ExtResource("8_cv48b")
+layout_mode = 0
+offset_left = 28.0
+offset_top = 19.0
+offset_right = 1047.0
+offset_bottom = 653.0
+scale = Vector2(0.8800003, 0.8)
+texture = ExtResource("9_cv48b")
+expand_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="UI" unique_id=709082888]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="Como jugar" type="Label" parent="UI" unique_id=1922383414]
+z_index = 100
+custom_maximum_size = Vector2(700, -1)
+layout_mode = 0
+offset_left = 1123.0
+offset_top = 159.0
+offset_right = 1823.0
+offset_bottom = 292.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("10_v6mrg")
+theme_override_font_sizes/font_size = 60
+text = "Como jugar"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Line" type="TextureRect" parent="UI" unique_id=869164992]
+z_index = 91
+layout_mode = 0
+offset_left = 1124.0
+offset_top = 238.0
+offset_right = 1808.0
+offset_bottom = 244.0
+texture = ExtResource("11_836jp")
+
+[node name="Descripción" type="Label" parent="UI" unique_id=509833858]
+z_index = 100
+custom_maximum_size = Vector2(700, -1)
+layout_mode = 0
+offset_left = 1123.0
+offset_top = 258.0
+offset_right = 1823.0
+offset_bottom = 440.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("12_h81e1")
+theme_override_font_sizes/font_size = 27
+text = "Descripción del minijuego bkadb asdj bkajsbdk jbaksjdb kjabskd jbaksj bkajsbd kajsbdk jabskd jabskjd bakjsdb kajsbd kajbsd 
+Amfamfkamk
+Afmakfmlafamfkam"
+autowrap_mode = 2
+
+[node name="Line2" type="TextureRect" parent="UI" unique_id=387755653]
+z_index = 91
+layout_mode = 0
+offset_left = 1124.0
+offset_top = 514.0
+offset_right = 1808.0
+offset_bottom = 520.0
+texture = ExtResource("13_prags")
+
+[node name="DevelopBy" type="Label" parent="UI" unique_id=517771423]
+z_index = 100
+custom_maximum_size = Vector2(700, -1)
+layout_mode = 0
+offset_left = 1114.0
+offset_top = 543.0
+offset_right = 1814.0
+offset_bottom = 608.0
+theme_override_colors/font_color = Color(0.92156863, 0.91764706, 0.91764706, 1)
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_constants/outline_size = 14
+theme_override_fonts/font = ExtResource("5_jxcre")
+theme_override_font_sizes/font_size = 30
+text = "Developer"
+autowrap_mode = 2
+
+[node name="Rectangle" type="TextureRect" parent="UI" unique_id=237786824]
+z_index = 91
+layout_mode = 0
+offset_left = -68.0
+offset_top = 944.0
+offset_right = 1789.0
+offset_bottom = 1054.0
+texture = ExtResource("15_2hnul")
+
+[node name="Pulsa para comenzar" type="Label" parent="UI/Rectangle" unique_id=1324685135]
+z_index = 100
+custom_maximum_size = Vector2(950, -1)
+layout_mode = 0
+offset_left = 990.0
+offset_top = 20.0
+offset_right = 1737.0
+offset_bottom = 83.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("12_h81e1")
+theme_override_font_sizes/font_size = 52
+text = "Pulsa el                 para comenzar"
+autowrap_mode = 2
+
+[node name="Boton" type="TextureRect" parent="UI/Rectangle" unique_id=1567613965]
+layout_mode = 0
+offset_left = 1196.0
+offset_top = 16.0
+offset_right = 1395.0
+offset_bottom = 95.0
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("16_lgnch")
