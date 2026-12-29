@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dsr7s6q5p53mr" path="res://Minigames/RootedWar/Scripts/RootedWar.gd" id="1_8prk0"]
 [ext_resource type="Script" uid="uid://drgtpugs7dwxs" path="res://Scripts/Minigames/MinigameData.gd" id="2_4af8l"]
-[ext_resource type="Texture2D" uid="uid://d3woixgg4bnx3" path="res://Minigames/RootedWar/Assets/sprites/tutorial.png" id="4_wjcab"]
+[ext_resource type="Texture2D" uid="uid://b0n2pq74y6fh" path="res://Minigames/RootedWar/Assets/sprites/tutorial_v2.png" id="4_wjcab"]
 [ext_resource type="AudioStream" uid="uid://dvk4i4li3y8j8" path="res://Minigames/RootedWar/Assets/audio/410578__manuelgraf__game-win-screen-background-music.mp3" id="5_wjcab"]
 [ext_resource type="Texture2D" uid="uid://hrfqfdligsm2" path="res://Minigames/RootedWar/Assets/sprites/Level/campofondo2_sin_valla.png" id="6_2tgso"]
 [ext_resource type="Shader" uid="uid://e375u5xlwl78" path="res://Minigames/RootedWar/Shader/expanding_area.gdshader" id="7_6nvqe"]
