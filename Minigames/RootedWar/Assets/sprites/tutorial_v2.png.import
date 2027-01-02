@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3woixgg4bnx3"
-path="res://.godot/imported/tutorial.png-1a996b20517fdb178e3ede119e6b3759.ctex"
+uid="uid://b0n2pq74y6fh"
+path="res://.godot/imported/tutorial_v2.png-0652bdb0568dfb9c03afd14f926eec6a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Minigames/RootedWar/Assets/sprites/tutorial.png"
-dest_files=["res://.godot/imported/tutorial.png-1a996b20517fdb178e3ede119e6b3759.ctex"]
+source_file="res://Minigames/RootedWar/Assets/sprites/tutorial_v2.png"
+dest_files=["res://.godot/imported/tutorial_v2.png-0652bdb0568dfb9c03afd14f926eec6a.ctex"]
 
 [params]
 
